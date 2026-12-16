@@ -1,6 +1,6 @@
 {"kind":"scenario","id":"black-friday","name":{"fr":"Black Friday"},
  "source":[{"ref":"otoroshi/manual/next/src/pages/index.js","note":"quotas et limitation de débit pour absorber les pics"}],
- "mode":"campaign","needs":["tutoriel"],"unlocks":[],
+ "mode":"campaign","needs":[],"unlocks":[],
  "brief":{"fr":"Le trafic triple en 90 secondes. Les clients veulent acheter, les robots aussi."},
  "game":{"label":"valeur de jeu",
   "start":{"budget":100,"trust":60,"exposure":20,"nodes":10,"built":["cles","waf"]},

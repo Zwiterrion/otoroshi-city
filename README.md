@@ -1,11 +1,11 @@
 # Otoroshi City
 
-Projet communautaire non officiel. Ce n'est pas un produit de MAIF ni de Cloud APIM.
-
 La gateway [Otoroshi](https://github.com/MAIF/otoroshi) dessinée comme une ville en briques, en 3D, dans le navigateur.
 Les habitants sont des requêtes, les bâtiments sont des extensions, les services protégés sont sous des dômes.
-On visite librement, on ouvre chaque bâtiment, on ajoute ou retire des extensions, on lâche des suspects, et un
-petit mode gestion (tutoriel, Black Friday) permet de jouer à l'équipe plateforme.
+On visite librement, on ouvre chaque bâtiment, on ajoute ou retire des extensions, on lâche des suspects, et
+l'onglet Apprendre propose des leçons pas à pas (clés, mTLS, WAF, quotas, IA, pannes) puis un défi Black Friday.
+
+Glisser pour se déplacer, Cmd ou Ctrl + glisser pour tourner, molette pour zoomer. Le bouton `?` liste tous les gestes.
 
 ## Lancer en local
 
