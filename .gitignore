@@ -1,0 +1,4 @@
+node_modules/
+dist/
+*.png.bak
+.DS_Store

@@ -1,0 +1,15 @@
+Otoroshi City
+Copyright 2026 The Otoroshi City contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This is an unofficial community project. Otoroshi is an open source project
+from MAIF; the extensions shown in the game are developed by Cloud APIM.
+Apache-2.0 section 6 grants no right to use any trade name, trademark or logo.
+Names of third party projects appear here only to describe what the game explains.
+
+This product includes or is built with third party material. Details and
+licenses are listed in THIRD-PARTY.md and assets/CREDITS.md:
+  - three.js (MIT), bundled in dist/app.js, notice in dist/app.js.LEGAL.txt
+  - Kenney character models (CC0 1.0)
+  - Dela Gothic One and Zen Kaku Gothic New, subsets (SIL Open Font License 1.1)
