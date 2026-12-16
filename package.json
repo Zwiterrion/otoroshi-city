@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Projet communautaire non officiel : la gateway Otoroshi dessinée comme une ville en briques.",
+  "description": "La gateway Otoroshi dessinée comme une ville en briques.",
   "license": "Apache-2.0",
   "engines": { "node": ">=20.10" },
   "scripts": {
