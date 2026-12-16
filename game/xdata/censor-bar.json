@@ -1,0 +1,221 @@
+{
+ "kind": "exit",
+ "id": "censor-bar",
+ "name": {
+  "fr": "Barre de censure"
+ },
+ "duration": 1.6,
+ "steps": [
+  {
+   "do": "prop",
+   "t0": 0,
+   "id": "carte",
+   "attach": "actor",
+   "at": [
+    1.4,
+    3.6,
+    0.9
+   ],
+   "parts": [
+    {
+     "shape": "box",
+     "size": [
+      2.6,
+      1.7,
+      0.12
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "wt"
+    },
+    {
+     "shape": "box",
+     "size": [
+      2.6,
+      0.35,
+      0.14
+     ],
+     "at": [
+      0,
+      0.4,
+      0.01
+     ],
+     "color": "ink"
+    },
+    {
+     "shape": "box",
+     "size": [
+      1,
+      0.18,
+      0.14
+     ],
+     "at": [
+      -0.6,
+      -0.4,
+      0.01
+     ],
+     "color": "saf"
+    }
+   ]
+  },
+  {
+   "do": "prop",
+   "t0": 0.05,
+   "id": "barre",
+   "at": [
+    0,
+    3.5,
+    1.2
+   ],
+   "scale": [
+    0.02,
+    1,
+    1
+   ],
+   "parts": [
+    {
+     "shape": "box",
+     "size": [
+      5,
+      1.2,
+      0.3
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "ink"
+    }
+   ]
+  },
+  {
+   "do": "scale",
+   "t0": 0.1,
+   "t1": 0.35,
+   "target": "barre",
+   "to": [
+    1,
+    1,
+    1
+   ],
+   "ease": "out"
+  },
+  {
+   "do": "shake",
+   "t0": 0.35,
+   "t1": 0.9,
+   "target": "barre",
+   "amp": 0.08,
+   "hz": 30
+  },
+  {
+   "do": "burst",
+   "t0": 0.35,
+   "kind": "pixel",
+   "n": 30,
+   "at": [
+    0,
+    3.5,
+    1.2
+   ],
+   "colors": [
+    "ink",
+    "wt"
+   ],
+   "speed": 6,
+   "size": 0.4,
+   "life": 1.0
+  },
+  {
+   "do": "scale",
+   "t0": 0.5,
+   "t1": 1.0,
+   "to": 0,
+   "ease": "in"
+  },
+  {
+   "do": "stamp",
+   "t0": 0.45,
+   "text": "**** **** ****",
+   "at": [
+    0,
+    8,
+    1
+   ],
+   "color": "ink"
+  },
+  {
+   "do": "hide",
+   "t0": 1.0
+  },
+  {
+   "do": "scale",
+   "t0": 1.2,
+   "t1": 1.5,
+   "target": "barre",
+   "to": [
+    0,
+    1,
+    1
+   ],
+   "ease": "in"
+  }
+ ],
+ "calm": {
+  "duration": 0.6,
+  "steps": [
+   {
+    "do": "prop",
+    "t0": 0,
+    "id": "barre",
+    "at": [
+     0,
+     3.5,
+     1.2
+    ],
+    "parts": [
+     {
+      "shape": "box",
+      "size": [
+       5,
+       1.2,
+       0.3
+      ],
+      "at": [
+       0,
+       0,
+       0
+      ],
+      "color": "ink"
+     }
+    ]
+   },
+   {
+    "do": "scale",
+    "t0": 0.1,
+    "t1": 0.5,
+    "to": 0,
+    "ease": "in"
+   },
+   {
+    "do": "stamp",
+    "t0": 0.15,
+    "text": "**** **** ****",
+    "at": [
+     0,
+     6,
+     0
+    ],
+    "color": "ink"
+   },
+   {
+    "do": "hide",
+    "t0": 0.5
+   }
+  ]
+ }
+}

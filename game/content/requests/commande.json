@@ -1,0 +1,5 @@
+{"kind":"request","id":"commande","name":{"fr":"Commande"},
+ "source":[],"product_claim":false,
+ "route":"api","from":["p0","lb"],"to":{"kind":"maison","id":"commandes"},
+ "game":{"label":"valeur de jeu","weight":1,"slo":100},
+ "look":{"carry":"parcel","tint":"teal"}}

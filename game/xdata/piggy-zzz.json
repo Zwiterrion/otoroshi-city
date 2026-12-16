@@ -1,0 +1,251 @@
+{
+ "kind": "exit",
+ "id": "piggy-zzz",
+ "name": {
+  "fr": "Tirelire vide, le robot s’endort"
+ },
+ "duration": 1.9,
+ "steps": [
+  {
+   "do": "prop",
+   "t0": 0,
+   "id": "tirelire",
+   "at": [
+    4,
+    0,
+    0
+   ],
+   "grow": true,
+   "parts": [
+    {
+     "shape": "sph",
+     "size": [
+      2.4,
+      2,
+      2
+     ],
+     "at": [
+      0,
+      2.6,
+      0
+     ],
+     "color": "pink"
+    },
+    {
+     "shape": "cyl",
+     "size": [
+      0.8,
+      0.6
+     ],
+     "at": [
+      0,
+      2.5,
+      2.1
+     ],
+     "color": "coral",
+     "rot": [
+      1.5708,
+      0,
+      0
+     ]
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.8,
+      0.8,
+      0.3
+     ],
+     "at": [
+      -1,
+      4.5,
+      0.5
+     ],
+     "color": "pink"
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.8,
+      0.8,
+      0.3
+     ],
+     "at": [
+      1,
+      4.5,
+      0.5
+     ],
+     "color": "pink"
+    },
+    {
+     "shape": "cyl",
+     "size": [
+      0.45,
+      1
+     ],
+     "at": [
+      -1,
+      0.5,
+      1
+     ],
+     "color": "pink"
+    },
+    {
+     "shape": "cyl",
+     "size": [
+      0.45,
+      1
+     ],
+     "at": [
+      1,
+      0.5,
+      1
+     ],
+     "color": "pink"
+    },
+    {
+     "shape": "cyl",
+     "size": [
+      0.45,
+      1
+     ],
+     "at": [
+      -1,
+      0.5,
+      -1
+     ],
+     "color": "pink"
+    },
+    {
+     "shape": "cyl",
+     "size": [
+      0.45,
+      1
+     ],
+     "at": [
+      1,
+      0.5,
+      -1
+     ],
+     "color": "pink"
+    },
+    {
+     "shape": "box",
+     "size": [
+      1.4,
+      0.15,
+      0.3
+     ],
+     "at": [
+      0,
+      4.55,
+      0
+     ],
+     "color": "ink"
+    }
+   ]
+  },
+  {
+   "do": "burst",
+   "t0": 0.1,
+   "t1": 0.8,
+   "kind": "coin",
+   "n": 12,
+   "at": [
+    4,
+    4.8,
+    0
+   ],
+   "colors": [
+    "saf"
+   ],
+   "speed": 3,
+   "up": 1.2,
+   "spread": 0.3,
+   "life": 1.0,
+   "size": 0.7
+  },
+  {
+   "do": "shake",
+   "t0": 0.1,
+   "t1": 0.8,
+   "target": "tirelire",
+   "amp": 0.2,
+   "hz": 18
+  },
+  {
+   "do": "spin",
+   "t0": 0.8,
+   "t1": 1.15,
+   "turns": 0.25,
+   "axis": "z",
+   "ease": "out"
+  },
+  {
+   "do": "scale",
+   "t0": 0.8,
+   "t1": 1.15,
+   "to": [
+    1,
+    0.8,
+    1
+   ],
+   "ease": "out"
+  },
+  {
+   "do": "stamp",
+   "t0": 0.85,
+   "text": "{code}",
+   "at": [
+    0,
+    7.5,
+    0
+   ],
+   "color": "coral"
+  },
+  {
+   "do": "stamp",
+   "t0": 0.9,
+   "t1": 1.9,
+   "text": "Zzz",
+   "at": [
+    0,
+    6,
+    0
+   ],
+   "color": "violet",
+   "rise": 3
+  },
+  {
+   "do": "hide",
+   "t0": 1.9
+  }
+ ],
+ "calm": {
+  "duration": 0.6,
+  "steps": [
+   {
+    "do": "scale",
+    "t0": 0,
+    "t1": 0.5,
+    "to": 0,
+    "ease": "in"
+   },
+   {
+    "do": "stamp",
+    "t0": 0.1,
+    "text": "{code}",
+    "at": [
+     0,
+     5,
+     0
+    ],
+    "color": "coral"
+   },
+   {
+    "do": "hide",
+    "t0": 0.5
+   }
+  ]
+ }
+}

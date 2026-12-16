@@ -1,0 +1,5 @@
+{"kind":"request","id":"catalogue","name":{"fr":"Consultation du catalogue"},
+ "source":[],"product_claim":false,
+ "route":"api","from":["p0","lb"],"to":{"kind":"maison","id":"catalogue"},
+ "game":{"label":"valeur de jeu","weight":1,"slo":100},
+ "look":{"carry":"none","tint":"sky"}}

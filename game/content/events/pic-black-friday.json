@@ -1,0 +1,5 @@
+{"kind":"event","id":"pic-black-friday","name":{"fr":"Le trafic triple"},
+ "source":[{"ref":"otoroshi/manual/next/src/pages/index.js","note":"clés d'API avec quotas, limitation de débit"}],
+ "text":{"fr":"Les files s'allongent aux portes : tout le monde veut acheter en même temps."},
+ "game":{"label":"valeur de jeu",
+  "apply":[{"spawn":{"threat":"pic-legitime","n":90,"over":45}},{"mod":{"stat":"capacity","op":"mul","v":0.8,"for":45}}]}}

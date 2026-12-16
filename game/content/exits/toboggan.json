@@ -1,0 +1,9 @@
+{"kind":"exit","id":"toboggan","name":{"fr":"Toboggan, revenez dans 3 s"},
+ "source":[{"ref":"otoroshi/otoroshi/app/models/apikey.scala","note":"429 puis nouvel essai de l'appelant"}],
+ "duration":1.8,
+ "steps":[
+  {"do":"stamp","t0":0,"t1":0.3,"text":"429","at":"@controle"},
+  {"do":"move","t0":0.3,"t1":1.2,"to":"@toboggan"},
+  {"do":"label","t0":0.5,"t1":1.7,"text":"revenez dans 3 s"},
+  {"do":"hide","t0":1.7}],
+ "calm":{"do":"fade","t0":0,"t1":0.6},"sound":"whee"}

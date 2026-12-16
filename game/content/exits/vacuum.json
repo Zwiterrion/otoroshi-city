@@ -1,0 +1,10 @@
+{"kind":"exit","id":"vacuum","name":{"fr":"Aspirée par un tuyau"},
+ "source":[{"ref":"otoroshi-waf-extension/documentation/docs/quickstart.mdx","note":"la requête refusée devient un événement d'incident"}],
+ "duration":1.8,
+ "steps":[
+  {"do":"stamp","t0":0,"t1":0.3,"text":"403","at":"@controle"},
+  {"do":"spin","t0":0.2,"t1":1.2,"turns":3},
+  {"do":"scale","t0":0.2,"t1":1.2,"to":0.1,"ease":"inQuad"},
+  {"do":"move","t0":0.2,"t1":1.3,"to":"@boite"},
+  {"do":"hide","t0":1.3}],
+ "calm":{"do":"fade","t0":0,"t1":0.6},"sound":"vacuum"}

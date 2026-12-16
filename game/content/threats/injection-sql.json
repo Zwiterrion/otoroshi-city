@@ -1,0 +1,10 @@
+{"kind":"threat","id":"injection-sql","name":{"fr":"Injection SQL","en":"SQL injection"},
+ "source":[{"ref":"otoroshi-waf-extension/documentation/docs/quickstart.mdx","note":"SQL Injection Attack Detected via libinjection, 403 en blocage"},
+           {"ref":"otoroshi-waf-extension/documentation/docs/fabric/policies.mdx","note":"dry_run : la décision est enregistrée sans être appliquée"}],
+ "nature":"attack","tags":["injection"],"entry":["p0","lb"],
+ "look":{"prop":"bomb","color":"ink","label":{"fr":"' OR 1=1 --"}},
+ "game":{"label":"valeur de jeu","weight":0.3,"damage":{"exposure":8,"trust":2}},
+ "answers":[{"control":"waf.owasp","exit":"vacuum","ghost":"ghost-vacuum","verified":true,
+   "wire":{"status":403,"code":null,"ref":"otoroshi-waf-extension/documentation/docs/quickstart.mdx","note":"en blocage, SQL Injection Attack Detected via libinjection"},
+   "observe":{"verified":true,"wire":{"status":null,"code":null,"ref":"otoroshi-waf-extension/documentation/docs/fabric/policies.mdx","note":"dry_run : requête transmise, décision seulement enregistrée"}}}],
+ "hint":{"fr":"Le piège est dans le contenu de la requête : il faut un contrôle qui le lit, puis l'armer après observation."}}

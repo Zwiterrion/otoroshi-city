@@ -1,0 +1,11 @@
+{"type":"object","required":["kind","id","name","source","mode","needs","unlocks","brief","game"],"additionalProperties":false,
+ "properties":{"kind":{"const":"scenario"},"id":{"$ref":"#/definitions/slug"},"name":{"$ref":"#/definitions/l10n"},"product_claim":{"type":"boolean"},"source":{"$ref":"#/definitions/source"},
+  "mode":{"enum":["free","campaign"]},"needs":{"type":"array","items":{"type":"string"}},"unlocks":{"type":"array","items":{"type":"string","pattern":"^(scenario|building):[a-z0-9-]+$"}},"brief":{"$ref":"#/definitions/l10n"},
+  "game":{"type":"object","required":["label","start","waves","win","stars","lose","guide"],"additionalProperties":false,
+   "properties":{"label":{"$ref":"#/definitions/gamelabel"},
+    "start":{"type":"object","required":["budget","trust","exposure","nodes","built"],"properties":{"budget":{"type":"number"},"trust":{"type":"number","minimum":0,"maximum":100},"exposure":{"type":"number","minimum":0,"maximum":100},"nodes":{"type":"integer","minimum":1},"built":{"type":"array","items":{"type":"string"}}},"additionalProperties":false},
+    "waves":{"type":"array","items":{"type":"object","required":["legit","mix","spawns"],"properties":{"legit":{"type":"number","minimum":0},"mix":{"type":"object","additionalProperties":{"type":"number"}},
+      "spawns":{"type":"array","items":{"type":"object","required":["threat","n","at","over"],"properties":{"threat":{"type":"string"},"n":{"type":"integer","minimum":1},"at":{"type":"number","minimum":0},"over":{"type":"number","minimum":0}},"additionalProperties":false}},
+      "events":{"type":"array","items":{"type":"object","required":["id","at"],"properties":{"id":{"type":"string"},"at":{"type":"number","minimum":0}},"additionalProperties":false}}},"additionalProperties":false}},
+    "win":{"type":"array","items":{"$ref":"#/definitions/cond"}},"stars":{"type":"array","items":{"$ref":"#/definitions/cond"}},"lose":{"type":"array","items":{"$ref":"#/definitions/cond"}},
+    "guide":{"type":"array","items":{"type":"object","required":["when","until","text"],"properties":{"when":{"$ref":"#/definitions/gcond"},"until":{"$ref":"#/definitions/gcond"},"text":{"$ref":"#/definitions/l10n"}},"additionalProperties":false}}}}}}

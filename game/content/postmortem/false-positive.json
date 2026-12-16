@@ -1,0 +1,4 @@
+{"kind":"postmortem","id":"false-positive","name":{"fr":"Refus à tort"},"source":[],"product_claim":false,
+ "trigger":"false-positive","text":{"fr":"{n} requêtes légitimes ont été refusées à tort par un contrôle armé."},
+ "hint":{"fr":"Observer d'abord permet de repérer les faux positifs avant d'armer."},
+ "wave":{"fr":"Des requêtes légitimes ont été refusées à tort."}}

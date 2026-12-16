@@ -1,0 +1,11 @@
+{"kind":"balance","id":"balance","name":{"fr":"Équilibrage global"},
+ "product_claim":false,
+ "source":[],
+ "game":{"label":"valeur de jeu",
+  "seed":20261215,"step":0.1,"wave_seconds":60,
+  "travel_seconds":4,"retry_after":3,"max_retries":8,
+  "capacity_per_node":0.2,"burst_seconds":1.5,
+  "trust_start_max":100,"trust_per_served":0.02,"trust_false_positive":0.5,"trust_abandon":0.25,
+  "income_per_10_served":1,"node_cost":8,"node_upkeep":1,
+  "exposure_decay_per_wave":0.1,"latency_base":40,"latency_slo":100,
+  "requests_per_inhabitant":10}}

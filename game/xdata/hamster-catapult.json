@@ -1,0 +1,204 @@
+{
+ "kind": "exit",
+ "id": "hamster-catapult",
+ "name": {
+  "fr": "Roue de hamster puis catapulte"
+ },
+ "duration": 2.0,
+ "steps": [
+  {
+   "do": "prop",
+   "t0": 0,
+   "id": "roue",
+   "at": [
+    0,
+    2.8,
+    0
+   ],
+   "grow": true,
+   "parts": [
+    {
+     "shape": "tor",
+     "size": [
+      2.6,
+      0.22
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "steel",
+     "rot": [
+      0,
+      1.5708,
+      0
+     ]
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.18,
+      0.18,
+      5.2
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "steel"
+    },
+    {
+     "shape": "box",
+     "size": [
+      0.18,
+      5.2,
+      0.18
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "steel"
+    }
+   ]
+  },
+  {
+   "do": "spin",
+   "t0": 0.1,
+   "t1": 1.0,
+   "target": "roue",
+   "turns": 5,
+   "axis": "x"
+  },
+  {
+   "do": "shake",
+   "t0": 0.1,
+   "t1": 1.0,
+   "amp": 0.15,
+   "hz": 14
+  },
+  {
+   "do": "prop",
+   "t0": 0,
+   "id": "bras",
+   "at": [
+    0,
+    1.6,
+    6.5
+   ],
+   "parts": [
+    {
+     "shape": "box",
+     "size": [
+      0.7,
+      0.5,
+      5.5
+     ],
+     "at": [
+      0,
+      0,
+      -2.2
+     ],
+     "color": "brown"
+    },
+    {
+     "shape": "sph",
+     "size": [
+      0.9
+     ],
+     "at": [
+      0,
+      0.4,
+      -4.7
+     ],
+     "color": "brown"
+    }
+   ]
+  },
+  {
+   "do": "move",
+   "t0": 0.85,
+   "t1": 1.0,
+   "to": [
+    0,
+    1.8,
+    1.7
+   ],
+   "ease": "out"
+  },
+  {
+   "do": "spin",
+   "t0": 1.0,
+   "t1": 1.15,
+   "target": "bras",
+   "turns": 0.3,
+   "axis": "x",
+   "ease": "out"
+  },
+  {
+   "do": "lob",
+   "t0": 1.05,
+   "t1": 1.95,
+   "to": [
+    0,
+    0,
+    26
+   ],
+   "h": 16,
+   "ease": "lin"
+  },
+  {
+   "do": "spin",
+   "t0": 1.05,
+   "t1": 1.95,
+   "turns": 3,
+   "axis": "x"
+  },
+  {
+   "do": "stamp",
+   "t0": 0.9,
+   "text": "{code}",
+   "at": [
+    0,
+    8,
+    0
+   ],
+   "color": "violet"
+  },
+  {
+   "do": "hide",
+   "t0": 2.0
+  }
+ ],
+ "calm": {
+  "duration": 0.6,
+  "steps": [
+   {
+    "do": "scale",
+    "t0": 0,
+    "t1": 0.5,
+    "to": 0,
+    "ease": "in"
+   },
+   {
+    "do": "stamp",
+    "t0": 0.1,
+    "text": "{code}",
+    "at": [
+     0,
+     5,
+     0
+    ],
+    "color": "violet"
+   },
+   {
+    "do": "hide",
+    "t0": 0.5
+   }
+  ]
+ },
+ "clip": "run"
+}

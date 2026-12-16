@@ -1,0 +1,3 @@
+{"kind":"postmortem","id":"intro","name":{"fr":"Introduction"},"source":[],"product_claim":false,
+ "trigger":"intro","text":{"fr":"Post-mortem sans blâme : personne n'est en cause, voici l'enchaînement des faits."},
+ "hint":{"fr":"Chaque incident est une information pour mieux régler la plateforme."},"wave":{"fr":"Vague calme."}}

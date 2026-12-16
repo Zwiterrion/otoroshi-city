@@ -1,0 +1,169 @@
+{
+ "kind": "exit",
+ "id": "balloon-away",
+ "name": {
+  "fr": "Gonflé en ballon puis envolé"
+ },
+ "duration": 1.9,
+ "steps": [
+  {
+   "do": "prop",
+   "t0": 0,
+   "id": "ballon",
+   "attach": "actor",
+   "scale": 0.15,
+   "at": [
+    0,
+    3.4,
+    0
+   ],
+   "parts": [
+    {
+     "shape": "sph",
+     "size": [
+      3.4
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "violet",
+     "alpha": 0.5,
+     "glow": true
+    },
+    {
+     "shape": "sph",
+     "size": [
+      0.45
+     ],
+     "at": [
+      0,
+      -3.5,
+      0
+     ],
+     "color": "violet",
+     "glow": true
+    }
+   ]
+  },
+  {
+   "do": "scale",
+   "t0": 0,
+   "t1": 0.5,
+   "target": "ballon",
+   "to": 1,
+   "ease": "back"
+  },
+  {
+   "do": "shake",
+   "t0": 0,
+   "t1": 0.5,
+   "amp": 0.1,
+   "hz": 20
+  },
+  {
+   "do": "prop",
+   "t0": 0.5,
+   "id": "ficelle",
+   "attach": "actor",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "parts": [
+    {
+     "shape": "cyl",
+     "size": [
+      0.06,
+      5
+     ],
+     "at": [
+      0,
+      -2.6,
+      0
+     ],
+     "color": "ink"
+    }
+   ]
+  },
+  {
+   "do": "move",
+   "t0": 0.6,
+   "t1": 1.9,
+   "to": "@ciel",
+   "ease": "in"
+  },
+  {
+   "do": "stamp",
+   "t0": 0.5,
+   "text": "{code}",
+   "at": [
+    0,
+    9,
+    0
+   ],
+   "color": "teal"
+  },
+  {
+   "do": "stamp",
+   "t0": 0.75,
+   "text": "Poliment : non merci",
+   "at": [
+    0,
+    12.5,
+    0
+   ],
+   "color": "ink",
+   "size": 0.8
+  },
+  {
+   "do": "burst",
+   "t0": 0.5,
+   "kind": "spark",
+   "n": 10,
+   "at": [
+    0,
+    3,
+    0
+   ],
+   "colors": [
+    "violet",
+    "wt"
+   ],
+   "speed": 4
+  },
+  {
+   "do": "hide",
+   "t0": 1.9
+  }
+ ],
+ "calm": {
+  "duration": 0.6,
+  "steps": [
+   {
+    "do": "scale",
+    "t0": 0,
+    "t1": 0.5,
+    "to": 0,
+    "ease": "in"
+   },
+   {
+    "do": "stamp",
+    "t0": 0.1,
+    "text": "{code}",
+    "at": [
+     0,
+     5,
+     0
+    ],
+    "color": "teal"
+   },
+   {
+    "do": "hide",
+    "t0": 0.5
+   }
+  ]
+ }
+}

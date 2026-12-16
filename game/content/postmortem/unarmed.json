@@ -1,0 +1,4 @@
+{"kind":"postmortem","id":"unarmed","name":{"fr":"Observation sans blocage"},"source":[],"product_claim":false,
+ "trigger":"unarmed","text":{"fr":"{n} attaque(s) ont été vues en mode observation puis laissées passer : le contrôle n'était pas armé."},
+ "hint":{"fr":"Le mode observation montre ce qui aurait été bloqué. Une fois les légitimes écartés, armez le blocage."},
+ "wave":{"fr":"Le contrôle observait sans bloquer."}}

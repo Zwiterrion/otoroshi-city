@@ -1,0 +1,3 @@
+{"type":"object","required":["kind","id","name","source","trigger","text","hint","wave"],"additionalProperties":false,
+ "properties":{"kind":{"const":"postmortem"},"id":{"$ref":"#/definitions/slug"},"name":{"$ref":"#/definitions/l10n"},"product_claim":{"type":"boolean"},"source":{"$ref":"#/definitions/source"},
+  "trigger":{"enum":["intro","overflow","breach","unarmed","false-positive","objective"]},"text":{"$ref":"#/definitions/l10n"},"hint":{"$ref":"#/definitions/l10n"},"wave":{"$ref":"#/definitions/l10n"}}}

@@ -1,0 +1,6 @@
+{"kind":"scenario","id":"visite-libre","name":{"fr":"Visite libre"},
+ "source":[],"product_claim":false,
+ "mode":"free","needs":[],"unlocks":[],
+ "brief":{"fr":"Flânez dans la ville. Tout est débloqué, le budget est infini, rien ne peut échouer."},
+ "game":{"label":"valeur de jeu","start":{"budget":0,"trust":70,"exposure":10,"nodes":10,"built":["cles"]},
+  "waves":[],"win":[],"stars":[],"lose":[],"guide":[]}}

@@ -1,0 +1,16 @@
+{
+  "name": "otoroshi-city",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Projet communautaire non officiel : la gateway Otoroshi dessinée comme une ville en briques.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20.10" },
+  "scripts": {
+    "build": "node game/tools/pack-content.mjs && esbuild game/app.js --bundle --minify --format=iife --loader:.glb=binary --loader:.bin=binary --loader:.png=binary --loader:.svg=text --loader:.woff2=binary --loader:.css=text --outfile=dist/app.js --log-level=warning && cp game/index.html dist/index.html",
+    "test": "node --test game/test/*.test.mjs",
+    "validate": "node game/tools/validate.mjs"
+  },
+  "dependencies": { "three": "0.170.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

@@ -1,0 +1,8 @@
+{"kind":"threat","id":"pic-legitime","name":{"fr":"Pic légitime","en":"Legitimate spike"},
+ "source":[{"ref":"otoroshi/otoroshi/app/models/apikey.scala","note":"quota dépassé : 429 errors.too.much.requests (l.1667)"}],
+ "nature":"legit-overflow","tags":["traffic"],"entry":["p0","lb"],
+ "look":{"prop":"crowd","color":"sky","label":{"fr":"tout le monde veut acheter"}},
+ "game":{"label":"valeur de jeu","weight":0.2,"damage":{"exposure":0,"trust":0.5}},
+ "answers":[{"control":"cles.quota","exit":"toboggan","verified":true,
+   "wire":{"status":429,"code":"errors.too.much.requests","ref":"otoroshi/otoroshi/app/models/apikey.scala","note":"l.1667, l'appelant réessaie, personne n'est puni"}}],
+ "hint":{"fr":"Ces gens sont honnêtes mais trop nombreux : un quota les fait patienter au lieu de les perdre."}}

@@ -1,0 +1,4 @@
+{"type":"object","required":["kind","id","name","source","game"],"additionalProperties":false,
+ "properties":{"kind":{"const":"balance"},"id":{"const":"balance"},"name":{"$ref":"#/definitions/l10n"},"product_claim":{"type":"boolean"},"source":{"$ref":"#/definitions/source"},
+  "game":{"type":"object","required":["label","seed","step","wave_seconds","travel_seconds","retry_after","max_retries","capacity_per_node","burst_seconds","trust_per_served","trust_false_positive","trust_abandon","income_per_10_served","node_cost","node_upkeep","exposure_decay_per_wave","latency_base","latency_slo","requests_per_inhabitant"],
+   "properties":{"label":{"$ref":"#/definitions/gamelabel"}},"additionalProperties":{"type":"number"}}}}

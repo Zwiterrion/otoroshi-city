@@ -1,0 +1,25 @@
+{"kind":"scenario","id":"tutoriel","name":{"fr":"Tutoriel"},
+ "source":[],"product_claim":false,
+ "mode":"campaign","needs":[],"unlocks":["scenario:black-friday"],
+ "brief":{"fr":"Trois minutes pour apprendre : une clé, un quota, une extension, un bilan."},
+ "game":{"label":"valeur de jeu",
+  "start":{"budget":100,"trust":60,"exposure":10,"nodes":10,"built":["cles"]},
+  "waves":[
+   {"legit":60,"mix":{"commande":1,"catalogue":1},"spawns":[
+     {"threat":"fausse-cle","n":1,"at":2,"over":0},
+     {"threat":"pic-legitime","n":60,"at":40,"over":45}]},
+   {"legit":60,"mix":{"commande":1,"catalogue":1},"spawns":[
+     {"threat":"injection-sql","n":1,"at":20,"over":0},
+     {"threat":"injection-sql","n":1,"at":50,"over":0}]},
+   {"legit":60,"mix":{"commande":1,"catalogue":1},"spawns":[
+     {"threat":"fausse-cle","n":1,"at":5,"over":0},
+     {"threat":"injection-sql","n":1,"at":15,"over":0},
+     {"threat":"injection-sql","n":1,"at":40,"over":0}]}],
+  "win":[{"stat":"trust","gte":55}],"stars":[],
+  "lose":[{"stat":"trust","lt":20,"for":2},{"stat":"exposure","gte":100}],
+  "guide":[
+   {"when":{"time":0},"until":{"time":30},"text":{"fr":"Une fausse clé arrive au portique : les clés d'API la refusent (401)."}},
+   {"when":{"time":30},"until":{"mode":["cles.quota","block"]},"text":{"fr":"Un pic de trafic arrive. Dans Clés d'API, armez le quota : les habitants patienteront au lieu d'échouer."}},
+   {"when":{"unlocked":"waf"},"until":{"installed":"waf"},"text":{"fr":"Une injection SQL vient de passer. Threat Protection est débloquée : installez-la (40 cr)."}},
+   {"when":{"installed":"waf"},"until":{"mode":["waf.owasp","block"]},"text":{"fr":"Elle démarre en observation : un fantôme montre ce qui serait bloqué. Armez le blocage."}},
+   {"when":{"mode":["waf.owasp","block"]},"until":{"time":9999},"text":{"fr":"Bien joué : la suivante est aspirée. Le bilan arrive."}}]}}

@@ -1,0 +1,8 @@
+{"kind":"threat","id":"fausse-cle","name":{"fr":"Fausse clé d'API","en":"Forged API key"},
+ "source":[{"ref":"otoroshi/otoroshi/app/next/plugins/apikey.scala","note":"clé non autorisée sur la route : 401 errors.invalid.api.key (l.286), aussi models/apikey.scala l.1959"}],
+ "nature":"attack","tags":["credential"],"entry":["p0","lb"],
+ "look":{"prop":"key","color":"saf","label":{"fr":"clé-bidon-42"}},
+ "game":{"label":"valeur de jeu","weight":0.5,"damage":{"exposure":6,"trust":2}},
+ "answers":[{"control":"cles.apikey","exit":"confetti-pschitt","verified":true,
+   "wire":{"status":401,"code":"errors.invalid.api.key","ref":"otoroshi/otoroshi/app/next/plugins/apikey.scala","note":"l.286 (plugin) et l.1959 (modèle), refus avant tout service"}}],
+ "hint":{"fr":"La clé n'existe pas : le portique des clés d'API la refuse tout de suite."}}

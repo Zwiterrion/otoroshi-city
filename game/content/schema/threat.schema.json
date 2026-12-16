@@ -1,0 +1,9 @@
+{"type":"object","required":["kind","id","name","source","nature","tags","entry","look","game","answers","hint"],"additionalProperties":false,
+ "properties":{"kind":{"const":"threat"},"id":{"$ref":"#/definitions/slug"},"name":{"$ref":"#/definitions/l10n"},"product_claim":{"type":"boolean"},"source":{"$ref":"#/definitions/source"},
+  "nature":{"enum":["attack","legit-overflow"]},"tags":{"type":"array","items":{"type":"string"}},"entry":{"type":"array","minItems":1,"items":{"type":"string"}},
+  "look":{"type":"object","required":["prop","color"],"properties":{"prop":{"type":"string"},"color":{"type":"string"},"label":{"$ref":"#/definitions/l10n"}},"additionalProperties":false},
+  "game":{"type":"object","required":["label","weight","damage"],"properties":{"label":{"$ref":"#/definitions/gamelabel"},"weight":{"type":"number","minimum":0},"damage":{"type":"object","required":["exposure","trust"],"properties":{"exposure":{"type":"number","minimum":0},"trust":{"type":"number","minimum":0}},"additionalProperties":false}},"additionalProperties":false},
+  "answers":{"type":"array","minItems":1,"items":{"type":"object","required":["control","exit","wire","verified"],
+   "properties":{"control":{"$ref":"#/definitions/ctrlid"},"exit":{"$ref":"#/definitions/slug"},"ghost":{"$ref":"#/definitions/slug"},"wire":{"$ref":"#/definitions/wire"},"verified":{"type":"boolean"},
+    "observe":{"type":"object","required":["wire","verified"],"properties":{"wire":{"$ref":"#/definitions/wire"},"verified":{"type":"boolean"}},"additionalProperties":false}},"additionalProperties":false}},
+  "hint":{"$ref":"#/definitions/l10n"}}}
