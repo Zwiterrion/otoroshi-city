@@ -1,0 +1,4 @@
+{"kind":"postmortem","id":"objective","name":{"fr":"Objectif non atteint"},"source":[],"product_claim":false,
+ "trigger":"objective","text":{"fr":"La Confiance finale est de {n}, sous l'objectif de la mission."},
+ "hint":{"fr":"Relisez le bilan de chaque vague pour voir où la Confiance a baissé."},
+ "wave":{"fr":"Aucun incident marquant."}}

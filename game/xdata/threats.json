@@ -1,0 +1,507 @@
+[
+ {
+  "kind": "threat",
+  "id": "fausse-cle",
+  "name": {
+   "fr": "Fausse clé d’API"
+  },
+  "look": {
+   "item": "key",
+   "rob": false,
+   "top": "ink",
+   "acc": "red",
+   "hair": "ink",
+   "legit": false
+  },
+  "need": "core",
+  "at": "gate",
+  "control": {
+   "id": "cles.apikey",
+   "name": {
+    "fr": "Clés d’API"
+   },
+   "color": "saf"
+  },
+  "exit": "confetti-pschitt",
+  "wire": {
+   "code": "401",
+   "label": "errors.invalid.api.key",
+   "verified": true
+  },
+  "tip": {
+   "fr": "La clé présentée n’existe pas : Otoroshi répond 401 avant tout service. Sans aucune clé, ce serait un 400."
+  },
+  "source": [
+   {
+    "ref": "SRC/next/plugins/apikey.scala l.273-288",
+    "note": "401 invalide"
+   },
+   {
+    "ref": "SRC/models/apikey.scala l.2528",
+    "note": "400 absente"
+   }
+  ],
+  "jailable": false
+ },
+ {
+  "kind": "threat",
+  "id": "faux-passeport",
+  "name": {
+   "fr": "Faux passeport"
+  },
+  "look": {
+   "item": "pass",
+   "rob": false,
+   "top": "ink",
+   "acc": "red",
+   "hair": "ink",
+   "legit": false
+  },
+  "need": "core",
+  "at": "gate",
+  "control": {
+   "id": "pki.mtls",
+   "name": {
+    "fr": "Certificats clients (mTLS)"
+   },
+   "color": "menthe"
+  },
+  "exit": "force-field-bounce",
+  "wire": {
+   "code": "TLS",
+   "label": "poignée de main TLS coupée",
+   "verified": true
+  },
+  "tip": {
+   "fr": "Avec mTLS exigé, la connexion est coupée pendant la poignée de main TLS : aucune réponse HTTP n’est renvoyée. Un 403 n’existe qu’avec le plugin de certificat client."
+  },
+  "source": [
+   {
+    "ref": "OTO/topics/tls.md",
+    "note": "clientAuth Need : coupé à la poignée de main"
+   },
+   {
+    "ref": "SRC/next/plugins/clientcert.scala l.46",
+    "note": "403 avec le plugin"
+   }
+  ],
+  "jailable": false
+ },
+ {
+  "kind": "threat",
+  "id": "injection-sql",
+  "name": {
+   "fr": "Injection SQL"
+  },
+  "look": {
+   "item": "bomb",
+   "rob": false,
+   "top": "ink",
+   "acc": "red",
+   "hair": "ink",
+   "legit": false
+  },
+  "need": "waf",
+  "at": "gate",
+  "control": {
+   "id": "waf.owasp",
+   "name": {
+    "fr": "Règles OWASP (Threat Protection)"
+   },
+   "color": "cyan"
+  },
+  "exit": "vacuum-pipe",
+  "wire": {
+   "code": "403",
+   "label": "requête bloquée par le WAF",
+   "verified": true
+  },
+  "tip": {
+   "fr": "Le contenu est lu par les règles OWASP. En mode blocage la requête est refusée en 403 ; en observation elle passe et seul le journal s’en souvient."
+  },
+  "source": [
+   {
+    "ref": "WAF/quickstart.mdx l.51",
+    "note": "403 en blocage"
+   },
+   {
+    "ref": "WAF/waf/configs.mdx",
+    "note": "block: true"
+   }
+  ],
+  "jailable": true
+ },
+ {
+  "kind": "threat",
+  "id": "prompt-piege",
+  "name": {
+   "fr": "Prompt piégé"
+  },
+  "look": {
+   "item": "mask",
+   "rob": false,
+   "top": "violet",
+   "acc": "red",
+   "hair": "violet",
+   "legit": false
+  },
+  "need": "llm",
+  "at": "gate",
+  "control": {
+   "id": "llm.guard",
+   "name": {
+    "fr": "Garde-fou prompt_injection"
+   },
+   "color": "violet"
+  },
+  "exit": "balloon-away",
+  "wire": {
+   "code": "200",
+   "label": "refus poli, pas d’erreur",
+   "verified": true
+  },
+  "tip": {
+   "fr": "Par défaut le garde-fou répond comme un assistant, avec un message de refus poli (200). Avec guardrails_fail_on_deny, la réponse devient une erreur guardrail_denied."
+  },
+  "source": [
+   {
+    "ref": "LLM/guardrails/prompt_injection.mdx",
+    "note": "max_injection_score 90"
+   },
+   {
+    "ref": "decorators/guardrails.scala l.282-287",
+    "note": "guardrail_denied"
+   }
+  ],
+  "jailable": false
+ },
+ {
+  "kind": "threat",
+  "id": "bot",
+  "name": {
+   "fr": "Bot déguisé"
+  },
+  "look": {
+   "item": "bot",
+   "rob": true,
+   "top": "red",
+   "acc": "ink",
+   "hair": null,
+   "legit": false
+  },
+  "need": "waf",
+  "at": "gate",
+  "control": {
+   "id": "waf.pow",
+   "name": {
+    "fr": "Défi de preuve de travail"
+   },
+   "color": "cyan"
+  },
+  "exit": "hamster-catapult",
+  "wire": {
+   "code": "PoW",
+   "label": "hashcash 18 à 24 bits",
+   "verified": true
+  },
+  "tip": {
+   "fr": "Le navigateur doit résoudre un défi hashcash de 18 à 24 bits, puis reçoit un cookie de clearance valable 1800 s. Un faux robot d’indexation est refusé."
+  },
+  "source": [
+   {
+    "ref": "WAF/bots/challenge.mdx l.26-27",
+    "note": "difficulté 18 à 24, cookie 1800 s"
+   },
+   {
+    "ref": "WAF/bots/crawlers.mdx l.32",
+    "note": "imposteur refusé"
+   }
+  ],
+  "jailable": true
+ },
+ {
+  "kind": "threat",
+  "id": "scanner",
+  "name": {
+   "fr": "Scanner de chemins"
+  },
+  "look": {
+   "item": "lens",
+   "rob": false,
+   "top": "teal",
+   "acc": "saf",
+   "hair": "ink",
+   "legit": false
+  },
+  "need": "waf",
+  "at": "bridge",
+  "control": {
+   "id": "waf.honeypot",
+   "name": {
+    "fr": "Pots de miel"
+   },
+   "color": "cyan"
+  },
+  "exit": "honey-pot",
+  "wire": {
+   "code": "404",
+   "label": "chemin piège (honeypot)",
+   "verified": true
+  },
+  "tip": {
+   "fr": "Le chemin visité, comme /.env ou /wp-login.php, n’existe que pour piéger : le scanner reçoit un 404 et son score de menace monte."
+  },
+  "source": [
+   {
+    "ref": "WAF/bots/honeypots.mdx l.50",
+    "note": "404 sur le honeypot"
+   }
+  ],
+  "jailable": false
+ },
+ {
+  "kind": "threat",
+  "id": "bourrage",
+  "name": {
+   "fr": "Bourrage d’identifiants"
+  },
+  "look": {
+   "item": "cards",
+   "rob": false,
+   "top": "coral",
+   "acc": "ink",
+   "hair": "ink",
+   "legit": false
+  },
+  "need": "waf",
+  "at": "bridge",
+  "control": {
+   "id": "waf.login-guard",
+   "name": {
+    "fr": "Garde de connexion"
+   },
+   "color": "cyan"
+  },
+  "exit": "bowling-strike",
+  "wire": {
+   "code": "403 / 429",
+   "label": "selon le palier de la politique",
+   "verified": true
+  },
+  "tip": {
+   "fr": "Trop d’essais trop vite : aucun code unique, la réponse dépend du palier de la ThreatPolicy (refus ou bannissement en 403, ralentissement en 429)."
+  },
+  "source": [
+   {
+    "ref": "login.mdx l.17 (dossier WAF)",
+    "note": "pas de code unique"
+   },
+   {
+    "ref": "WAF/fabric/policies.mdx l.35",
+    "note": "403 au palier ban"
+   }
+  ],
+  "jailable": true
+ },
+ {
+  "kind": "threat",
+  "id": "fuite-carte",
+  "name": {
+   "fr": "Fuite en sortie (carte)"
+  },
+  "look": {
+   "item": "card",
+   "rob": false,
+   "top": "pink",
+   "acc": "ink",
+   "hair": "ink",
+   "legit": false
+  },
+  "need": "waf",
+  "at": "gate",
+  "control": {
+   "id": "waf.mask",
+   "name": {
+    "fr": "Masquage des données sensibles"
+   },
+   "color": "cyan"
+  },
+  "exit": "censor-bar",
+  "wire": {
+   "code": "Masque",
+   "label": "aucune erreur renvoyée",
+   "verified": true
+  },
+  "tip": {
+   "fr": "La réponse est servie mais le numéro de carte est masqué avant de sortir. Ce contrôle ne produit pas d’erreur."
+  },
+  "source": [
+   {
+    "ref": "WAF/response/sensitive-data.mdx",
+    "note": "masquage en sortie"
+   }
+  ],
+  "jailable": false
+ },
+ {
+  "kind": "threat",
+  "id": "jeton-falsifie",
+  "name": {
+   "fr": "Jeton falsifié"
+  },
+  "look": {
+   "item": "token",
+   "rob": false,
+   "top": "brown",
+   "acc": "saf",
+   "hair": "ink",
+   "legit": false
+  },
+  "need": "biscuit",
+  "at": "bridge",
+  "control": {
+   "id": "biscuit.verify",
+   "name": {
+    "fr": "Vérificateur Biscuit"
+   },
+   "color": "brown"
+  },
+  "exit": "crumble",
+  "wire": {
+   "code": "forbidden",
+   "label": "signature invalide",
+   "verified": false
+  },
+  "tip": {
+   "fr": "La signature du jeton ne correspond pas : la vérification répond forbidden. Le code HTTP exact reste à confirmer dans la documentation Biscuit."
+  },
+  "source": [
+   {
+    "ref": "BIS/plugins/verifiers.mdx l.63",
+    "note": "forbidden"
+   }
+  ],
+  "jailable": false
+ },
+ {
+  "kind": "threat",
+  "id": "cle-volee",
+  "name": {
+   "fr": "Clé d’API volée"
+  },
+  "look": {
+   "item": "key",
+   "rob": false,
+   "top": "saf",
+   "acc": "ink",
+   "hair": "ink",
+   "legit": false,
+   "color": "saf"
+  },
+  "need": "core",
+  "at": "bridge",
+  "control": {
+   "id": "cles.rotation",
+   "name": {
+    "fr": "Rotation et restrictions"
+   },
+   "color": "saf"
+  },
+  "exit": "key-rain",
+  "wire": {
+   "code": "401",
+   "label": "clé désactivée (enabled: false)",
+   "verified": true
+  },
+  "tip": {
+   "fr": "Une clé volée reste valide jusqu’à sa désactivation (401) ou sa rotation, qui garde l’ancienne pendant 168 h. La politique peut aussi bannir l’identité de la clé."
+  },
+  "source": [
+   {
+    "ref": "WAF/fabric/policies.mdx l.118-124",
+    "note": "ban_identity: apikey"
+   }
+  ],
+  "jailable": true
+ },
+ {
+  "kind": "threat",
+  "id": "pic-legitime",
+  "name": {
+   "fr": "Pic légitime"
+  },
+  "look": {
+   "item": "parcel",
+   "rob": false,
+   "top": null,
+   "acc": null,
+   "hair": null,
+   "legit": true
+  },
+  "need": "core",
+  "at": "gate",
+  "control": {
+   "id": "cles.quota",
+   "name": {
+    "fr": "Quotas de la clé"
+   },
+   "color": "coral"
+  },
+  "exit": "toboggan-retry",
+  "wire": {
+   "code": "429",
+   "label": "errors.too.much.requests",
+   "verified": true
+  },
+  "tip": {
+   "fr": "Le quota de la clé est atteint : 429, on réessaiera plus tard. L’en-tête Retry-After n’est envoyé qu’au palier throttle du WAF. Personne n’est puni."
+  },
+  "source": [
+   {
+    "ref": "SRC/models/apikey.scala l.1667",
+    "note": "errors.too.much.requests"
+   }
+  ],
+  "jailable": false
+ },
+ {
+  "kind": "threat",
+  "id": "boucle-agent-ia",
+  "name": {
+   "fr": "Boucle d’agent IA"
+  },
+  "look": {
+   "item": "rob",
+   "rob": true,
+   "top": "violet",
+   "acc": "ink",
+   "hair": null,
+   "legit": false
+  },
+  "need": "llm",
+  "at": "gate",
+  "control": {
+   "id": "llm.budget",
+   "name": {
+    "fr": "Budget de tokens"
+   },
+   "color": "violet"
+  },
+  "exit": "piggy-zzz",
+  "wire": {
+   "code": "429",
+   "label": "budget_exceeded",
+   "verified": true
+  },
+  "tip": {
+   "fr": "L’enveloppe de tokens du consommateur est épuisée : en mode block, la passerelle répond 429 budget_exceeded et l’agent s’arrête."
+  },
+  "source": [
+   {
+    "ref": "sens-reponse.md C4",
+    "note": "budget_exceeded en mode block : fidèle, fichier source à citer"
+   }
+  ],
+  "jailable": false
+ }
+]

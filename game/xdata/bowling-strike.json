@@ -1,0 +1,183 @@
+{
+ "kind": "exit",
+ "id": "bowling-strike",
+ "name": {
+  "fr": "Strike de bowling"
+ },
+ "duration": 1.9,
+ "steps": [
+  {
+   "do": "clone",
+   "t0": 0,
+   "id": "quilles",
+   "n": 10,
+   "layout": "pins",
+   "gap": 1.7,
+   "at": [
+    0,
+    0,
+    7
+   ]
+  },
+  {
+   "do": "hide",
+   "t0": 0.05
+  },
+  {
+   "do": "prop",
+   "t0": 0,
+   "id": "boule",
+   "at": [
+    0,
+    1.3,
+    -16
+   ],
+   "parts": [
+    {
+     "shape": "sph",
+     "size": [
+      1.3
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "ink"
+    },
+    {
+     "shape": "sph",
+     "size": [
+      0.18
+     ],
+     "at": [
+      0.4,
+      0.5,
+      0.9
+     ],
+     "color": "wt"
+    },
+    {
+     "shape": "sph",
+     "size": [
+      0.18
+     ],
+     "at": [
+      -0.2,
+      0.6,
+      0.95
+     ],
+     "color": "wt"
+    }
+   ]
+  },
+  {
+   "do": "move",
+   "t0": 0.35,
+   "t1": 0.8,
+   "target": "boule",
+   "to": [
+    0,
+    1.3,
+    6
+   ],
+   "ease": "in"
+  },
+  {
+   "do": "move",
+   "t0": 0.8,
+   "t1": 1.4,
+   "target": "boule",
+   "to": [
+    0,
+    1.3,
+    22
+   ],
+   "ease": "out"
+  },
+  {
+   "do": "lob",
+   "t0": 0.8,
+   "t1": 1.5,
+   "target": "quilles",
+   "to": [
+    0,
+    0,
+    15
+   ],
+   "h": 5,
+   "scatter": 9,
+   "ease": "out"
+  },
+  {
+   "do": "spin",
+   "t0": 0.8,
+   "t1": 1.5,
+   "target": "quilles",
+   "turns": 2,
+   "axis": "x"
+  },
+  {
+   "do": "flash",
+   "t0": 0.8,
+   "t1": 1.1,
+   "color": "saf",
+   "at": [
+    0,
+    3,
+    7
+   ],
+   "size": 7
+  },
+  {
+   "do": "stamp",
+   "t0": 0.85,
+   "text": "STRIKE",
+   "at": [
+    0,
+    9,
+    7
+   ],
+   "color": "red"
+  },
+  {
+   "do": "stamp",
+   "t0": 1.0,
+   "text": "{code}",
+   "at": [
+    0,
+    12.2,
+    7
+   ],
+   "color": "ink",
+   "size": 0.8
+  }
+ ],
+ "calm": {
+  "duration": 0.65,
+  "steps": [
+   {
+    "do": "stamp",
+    "t0": 0.05,
+    "text": "STRIKE",
+    "at": [
+     0,
+     5,
+     0
+    ],
+    "color": "red"
+   },
+   {
+    "do": "scale",
+    "t0": 0,
+    "t1": 0.45,
+    "to": 0,
+    "ease": "in"
+   },
+   {
+    "do": "hide",
+    "t0": 0.45
+   }
+  ]
+ }
+}

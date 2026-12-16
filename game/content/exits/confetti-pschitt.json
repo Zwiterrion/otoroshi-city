@@ -1,0 +1,9 @@
+{"kind":"exit","id":"confetti-pschitt","name":{"fr":"Pschitt de confettis"},
+ "source":[{"ref":"otoroshi/otoroshi/app/next/plugins/apikey.scala","note":"le tampon affiche le code réel 401"}],
+ "duration":1.4,
+ "steps":[
+  {"do":"stamp","t0":0,"t1":0.3,"text":"401","at":"@controle"},
+  {"do":"shake","t0":0.3,"t1":0.6},
+  {"do":"burst","t0":0.6,"particle":"confetti","n":40,"colors":["saf","white"],"at":"@controle"},
+  {"do":"hide","t0":0.9}],
+ "calm":{"do":"fade","t0":0,"t1":0.6},"sound":"pschitt"}

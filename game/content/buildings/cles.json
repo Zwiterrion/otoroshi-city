@@ -1,0 +1,14 @@
+{"kind":"building","id":"cles","ext":"cles","node":"cle",
+ "name":{"fr":"Clés d'API","en":"API keys"},"role":{"fr":"Le portique et les quotas","en":"The gate and the quotas"},
+ "source":[{"ref":"otoroshi/manual/next/src/pages/index.js","note":"clés d'API avec quotas, listées parmi les fonctions d'Otoroshi"},
+           {"ref":"otoroshi/otoroshi/app/next/plugins/apikey.scala","note":"plugin d'authentification par clé d'API"}],
+ "unlock":{"by":"start"},
+ "game":{"label":"valeur de jeu","install":0,"upkeep":0},
+ "levels":[
+  {"id":"portique","game":{"room":0,"cost":0},"controls":["cles.apikey"]},
+  {"id":"quotas","game":{"room":1,"cost":0},"controls":["cles.quota"]}],
+ "controls":[
+  {"id":"cles.apikey","at":"gate","modes":["block"],"default_mode":"block",
+   "game":{"label":"valeur de jeu","efficacy":1,"false_positive":0,"latency":2}},
+  {"id":"cles.quota","at":"gate","modes":["block"],"default_mode":"off",
+   "game":{"label":"valeur de jeu","efficacy":1,"false_positive":0,"latency":1}}]}

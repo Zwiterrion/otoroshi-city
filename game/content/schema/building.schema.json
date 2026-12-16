@@ -1,0 +1,9 @@
+{"type":"object","required":["kind","id","ext","node","name","role","source","unlock","game","levels","controls"],"additionalProperties":false,
+ "properties":{"kind":{"const":"building"},"id":{"$ref":"#/definitions/slug"},"ext":{"type":"string"},"node":{"type":"string"},
+  "name":{"$ref":"#/definitions/l10n"},"role":{"$ref":"#/definitions/l10n"},"product_claim":{"type":"boolean"},"source":{"$ref":"#/definitions/source"},
+  "unlock":{"type":"object","required":["by"],"properties":{"by":{"enum":["start","incident","scenario"]},"threat":{"type":"string"},"scenario":{"type":"string"}},"additionalProperties":false},
+  "game":{"type":"object","required":["label","install","upkeep"],"properties":{"label":{"$ref":"#/definitions/gamelabel"},"install":{"type":"number","minimum":0},"upkeep":{"type":"number","minimum":0}},"additionalProperties":false},
+  "levels":{"type":"array","minItems":1,"items":{"type":"object","required":["id","game","controls"],"properties":{"id":{"type":"string"},"game":{"type":"object"},"controls":{"type":"array","items":{"$ref":"#/definitions/ctrlid"}},"shows":{"type":"array","items":{"type":"string"}}},"additionalProperties":false}},
+  "controls":{"type":"array","minItems":1,"items":{"type":"object","required":["id","at","modes","default_mode","game"],
+   "properties":{"id":{"$ref":"#/definitions/ctrlid"},"at":{"enum":["gate","bridge","dock"]},"modes":{"type":"array","items":{"enum":["observe","block"]},"minItems":1},"default_mode":{"enum":["off","observe","block"]},
+    "game":{"type":"object","required":["label","efficacy","false_positive","latency"],"properties":{"label":{"$ref":"#/definitions/gamelabel"},"efficacy":{"type":"number","minimum":0,"maximum":1},"false_positive":{"type":"number","minimum":0,"maximum":1},"latency":{"type":"number","minimum":0}},"additionalProperties":false}},"additionalProperties":false}}}}

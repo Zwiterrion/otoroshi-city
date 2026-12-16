@@ -1,0 +1,10 @@
+{"definitions":{
+ "l10n":{"type":"object","required":["fr"],"properties":{"fr":{"type":"string","minLength":1},"en":{"type":"string"}},"additionalProperties":false},
+ "slug":{"type":"string","pattern":"^[a-z0-9][a-z0-9-]*$"},
+ "ctrlid":{"type":"string","pattern":"^[a-z]+\\.[a-z0-9-]+$"},
+ "gamelabel":{"type":"string","const":"valeur de jeu"},
+ "source":{"type":"array","items":{"type":"object","required":["ref"],"properties":{"ref":{"type":"string","minLength":3},"note":{"type":"string"}},"additionalProperties":false}},
+ "wire":{"type":"object","required":["status","ref"],"properties":{"status":{"type":["integer","null"],"minimum":100,"maximum":599},"code":{"type":["string","null"]},"ref":{"type":"string"},"note":{"type":"string"}},"additionalProperties":false},
+ "cond":{"type":"object","properties":{"stat":{"type":"string","enum":["trust","exposure","budget","latency"]},"lt":{"type":"number"},"lte":{"type":"number"},"gt":{"type":"number"},"gte":{"type":"number"},"for":{"type":"integer","minimum":1}},"required":["stat"],"additionalProperties":false},
+ "gcond":{"type":"object","properties":{"time":{"type":"number"},"wave":{"type":"integer"},"unlocked":{"type":"string"},"installed":{"type":"string"},"mode":{"type":"array","items":{"type":"string"},"minItems":2}},"additionalProperties":false}
+}}

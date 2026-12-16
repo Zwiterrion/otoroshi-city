@@ -1,0 +1,12 @@
+{"kind":"building","id":"waf","ext":"waf","node":"waf",
+ "name":{"fr":"Threat Protection","en":"Threat Protection"},"role":{"fr":"Le bouclier","en":"The shield"},
+ "source":[{"ref":"otoroshi/manual/next/src/pages/index.js","note":"WAF sur OWASP Core Rule Set, extension Cloud APIM"},
+           {"ref":"otoroshi-waf-extension/documentation/docs/fabric/policies.mdx","note":"une politique neuve démarre en dry_run : décision enregistrée, rien d'appliqué"},
+           {"ref":"otoroshi-waf-extension/documentation/docs/quickstart.mdx","note":"événement blocking false et block non nul : aurait été refusée"}],
+ "unlock":{"by":"incident","threat":"injection-sql"},
+ "game":{"label":"valeur de jeu","install":40,"upkeep":3},
+ "levels":[
+  {"id":"owasp","game":{"room":0,"cost":0},"controls":["waf.owasp"]}],
+ "controls":[
+  {"id":"waf.owasp","at":"gate","modes":["observe","block"],"default_mode":"observe",
+   "game":{"label":"valeur de jeu","efficacy":0.9,"false_positive":0.03,"latency":8}}]}

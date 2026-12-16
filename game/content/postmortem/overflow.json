@@ -1,0 +1,4 @@
+{"kind":"postmortem","id":"overflow","name":{"fr":"Files débordées"},"source":[],"product_claim":false,
+ "trigger":"overflow","text":{"fr":"{n} requêtes légitimes ont échoué : le trafic a dépassé la capacité, sans quota pour les faire patienter."},
+ "hint":{"fr":"Un quota répond 429 et l'appelant réessaie : personne n'est perdu. Des nœuds en plus augmentent la capacité."},
+ "wave":{"fr":"Des requêtes légitimes ont échoué aux portes."}}

@@ -1,0 +1,6 @@
+{"type":"object","required":["kind","id","name","source","route","from","to","game","look"],"additionalProperties":false,
+ "properties":{"kind":{"const":"request"},"id":{"$ref":"#/definitions/slug"},"name":{"$ref":"#/definitions/l10n"},"product_claim":{"type":"boolean"},"source":{"$ref":"#/definitions/source"},
+  "route":{"enum":["api","llm","events"]},"from":{"type":"array","minItems":1,"items":{"type":"string"}},
+  "to":{"type":"object","required":["kind","id"],"properties":{"kind":{"enum":["maison","ile-llm","courtier"]},"id":{"type":"string"}},"additionalProperties":false},
+  "game":{"type":"object","required":["label","weight","slo"],"properties":{"label":{"$ref":"#/definitions/gamelabel"},"weight":{"type":"number"},"slo":{"type":"number"},"tokens":{"type":"array","items":{"type":"number"}}},"additionalProperties":false},
+  "look":{"type":"object"}}}

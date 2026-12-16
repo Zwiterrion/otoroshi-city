@@ -1,0 +1,4 @@
+{"kind":"postmortem","id":"breach","name":{"fr":"Attaque passée"},"source":[],"product_claim":false,
+ "trigger":"breach","text":{"fr":"{n} attaque(s) de type {threat} sont entrées : aucun contrôle ne les lisait."},
+ "hint":{"fr":"Chaque incident débloque le contrôle qui y répond : installez-le dès qu'il est disponible."},
+ "wave":{"fr":"Une attaque est passée faute de contrôle actif."}}
