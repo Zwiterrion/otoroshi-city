@@ -1,13 +1,11 @@
 /* Traductions de la sidebar (le français est la langue de référence : la clé est le texte français).
    Les textes de la ville (bâtiments, légendes) restent en français tant que host.lang(l) n'est pas branché. */
 export const EN={
-'Commandes':'Controls','Replier':'Fold','Vues':'Views','Ville':'City','Scénarios':'Scenarios','Compteurs':'Counters',
+'Commandes':'Controls','Replier':'Fold','Vues':'Views','Ville':'City','Apprendre':'Learn','Compteurs':'Counters',
 'Servies':'Served','Refusées':'Refused','Attaques passées':'Attacks let through',
 'Carte':'Map','Quartiers':'Districts','Extensions':'Extensions','Habitants':'Residents','Réseaux':'Networks','Collecteur':'Collector','Incidents':'Incidents','Menaces':'Threats','Réglages':'Settings',
 'Mini-carte de la ville. Clic ou glisser pour y aller, flèches pour déplacer la caméra.':'City mini-map. Click or drag to go there, arrow keys to move the camera.',
 'Légende':'Legend','Habitants ':'Residents','Suspects':'Suspects','Véhicules':'Vehicles','Rames':'Trains',
-'Tourner à gauche':'Rotate left','Tourner à droite':'Rotate right','Zoomer':'Zoom in','Dézoomer':'Zoom out','Recentrer':'Recenter',
-'Glisser : se déplacer. Clic droit : tourner. Molette : zoomer. Touches WASD et QE.':'Drag to move. Right click to rotate. Wheel to zoom. Keys WASD and QE.',
 'Quartier':'District','Vue d’ensemble':'Overview','Les touches 1 à 6 et 0 font la même chose.':'Keys 1 to 6 and 0 do the same.',
 'Voir':'Show','Voir l’effet':'Show the effect',
 'Rien de suivi.':'Nothing followed.','Fiche de l’élément suivi':'Followed item','Arrêter (Échap)':'Stop (Esc)','Suivi arrêté':'Follow stopped','Suivi':'Following','Suivi en cours':'Following',

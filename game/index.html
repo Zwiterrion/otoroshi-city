@@ -1,35 +1,473 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Otoroshi</title>
-<meta name="claude:search" content="Ville miniature en briques, en 3D plein écran, qui représente la gateway Otoroshi : un rempart, des agents, des services sous dôme et des habitants qui sont les requêtes. Carpes volantes, sous-marins, bacs et oiseaux relient les bâtiments et les îles. On ajoute ou retire des extensions, on lâche des suspects, on ouvre chaque bâtiment. City builder, WebGL.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-:root{color-scheme:light;--ink:#2e3031;--saf:#f8af02;--pap:#fffaf0;--red:#2e3031}*{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#f8b62b;color:var(--ink);overscroll-behavior:none;font:500 17px/1.45 Zen,system-ui,sans-serif}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s;touch-action:none}
-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}h2,h3,p{margin:0}[hidden]{display:none!important}
-button,.a{font:700 16px/1.2 Zen,system-ui,sans-serif;color:var(--ink);background:var(--pap);border:3px solid var(--ink);min-height:46px;padding:8px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-button:hover,.a:hover{background:var(--saf)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.corner{position:fixed;right:20px;bottom:20px;z-index:2}
-#cap{position:fixed;left:20px;bottom:20px;z-index:2;width:min(460px,calc(100vw - 40px));background:var(--pap);border:4px solid var(--ink);padding:16px 20px 18px;transform:translateY(calc(100% + 120px));transition:transform .45s cubic-bezier(.2,.9,.3,1)}
-#cap.on{transform:none}#cap h2,#panel h2{font:400 28px/1.1 Dela,"Arial Black",sans-serif}#capr{font-weight:700;color:var(--red);margin:2px 0 8px}
-#panel{position:fixed;z-index:3;right:0;top:0;bottom:0;width:50%;padding:24px;display:flex;pointer-events:none;transform:translateX(104%);transition:transform .55s cubic-bezier(.2,.9,.25,1)}
-#panel.on{transform:none}.card{pointer-events:auto;margin:auto 0;width:100%;max-width:720px;max-height:100%;display:flex;flex-direction:column;background:var(--pap);border:4px solid var(--ink)}
-.top{display:flex;align-items:flex-start;gap:12px;background:var(--saf);border-bottom:4px solid var(--ink);padding:18px 20px}.top div{flex:1}.top h2{font-size:clamp(26px,3vw,42px)!important}.top p{font-weight:700;margin-top:4px}
-#pb{overflow:auto;padding:18px 20px 8px}#pd{font-size:18px;margin-bottom:14px;max-width:60ch}
-#pl{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:10px}#pl button{display:block;text-align:left;padding:12px 14px;border-width:3px;background:#fff}#pl button:hover,#pl button:focus-visible{background:var(--saf)}#pl b{display:block;font-size:18px}#pl span{display:block;font-weight:500;line-height:1.35;margin-top:2px}
-#jl{font-weight:700;background:var(--red);color:#fff;padding:10px 14px;margin-bottom:12px}#jail{font:400 22px Dela,"Arial Black",sans-serif}
-.foot{display:flex;flex-wrap:wrap;gap:10px;padding:14px 20px;border-top:4px solid var(--ink)}.foot .a{background:var(--ink);color:var(--pap);margin-left:auto}.foot .a:hover{background:#000}
-.hint{font-weight:700;margin-bottom:8px}#det h3{font:400 clamp(24px,2.4vw,34px)/1.1 Dela,"Arial Black",sans-serif;margin:16px 0 8px}#det p{font-size:18px;max-width:58ch}#det h4{margin:18px 0 8px;font-size:18px}#dx{list-style:none;margin:0 0 16px;padding:14px 16px;background:#17202b;color:#f7f3ea;display:grid;gap:9px;font-weight:700}#dx li{display:flex;gap:12px;align-items:baseline}#dx li::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:#a9dcea;transform:translateY(1px)}#dx .ok::before{background:#7fd6b5}#dx .no::before{background:#ff8a70}#do{margin-bottom:16px}#dn{background:var(--saf)}
-#news{position:fixed;z-index:4;left:50%;top:16px;transform:translate(-50%,-160%);max-width:min(480px,calc(100vw - 32px));background:var(--ink);color:var(--pap);font-weight:700;padding:11px 18px;transition:transform .35s}#news.on{transform:translate(-50%,0)}#news.r,#news.s{background:var(--saf);color:var(--ink);outline:4px solid var(--ink)}
-body:not(.play) #news{visibility:hidden}
-#load{position:fixed;inset:0;display:grid;place-items:center;font:400 24px Dela,"Arial Black",sans-serif;transition:opacity .5s;pointer-events:none}.ok #load{opacity:0}
-@media(max-aspect-ratio:1/1){#panel{width:100%;top:46%;padding:0;transform:translateY(104%)}.card{margin:0;max-width:none;height:100%;border-width:4px 0 0}.top{padding:12px 16px}#pb{padding:12px 16px 4px}#pd{font-size:16px}.foot{padding:10px 16px}.foot button,.foot .a{padding:8px 12px}#cap{left:12px;bottom:76px;width:calc(100vw - 24px)}.corner{right:12px;bottom:14px}}
-@media(max-width:520px){#pl{grid-template-columns:1fr}}@media(max-height:620px) and (min-aspect-ratio:1/1){#panel{padding:10px}#pd{font-size:16px}.top{padding:10px 16px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head>
-<body><h1>Otoroshi et son écosystème</h1><div id="load">On déballe les briques…</div><canvas id="c" aria-label="Ville miniature en 3D"></canvas>
-<section id="cap" aria-live="polite"><h2 id="capn"></h2><p id="capr"></p><p id="capt"></p></section>
-<div class="corner"><button id="skip" type="button" hidden>Passer la construction</button></div>
-<p id="news" aria-live="polite"></p>
-<aside id="panel" inert aria-label="Fiche du bâtiment"><div class="card"><div class="top"><div><h2 id="pn"></h2><p id="pr"></p></div><button id="px" type="button">Fermer</button></div><div id="pb"><div id="lst"><p id="pd"></p><p id="jl" hidden>Suspects arrêtés pendant votre visite : <span id="jail">0</span></p><p class="hint">Cliquez une pièce pour y entrer.</p><div id="pl"></div></div><div id="det" hidden><button id="db" type="button">Toutes les pièces</button><h3 id="dt"></h3><p id="dd"></p><h4>Un exemple</h4><ul id="dx"></ul><p id="do"></p><button id="dn" type="button"></button></div></div><div class="foot"><button id="pa" type="button">Précédent</button><button id="pz" type="button">Suivant</button><a class="a" id="pg" target="_blank" rel="noopener" href="https://github.com/MAIF/otoroshi"></a></div></div></aside>
-<script src="app.js"></script><div id="disc" style="position:fixed;right:10px;bottom:4px;z-index:3;font:500 11px/1.3 Zen,system-ui,sans-serif;color:#2e3031;opacity:.8;pointer-events:none;text-align:right;max-width:60vw">Projet communautaire non officiel. Pas un produit de MAIF ni de Cloud APIM.</div></body></html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>Otoroshi</title>
+    <meta name="claude:search"
+        content="Ville miniature en briques, en 3D plein écran, qui représente la gateway Otoroshi : un rempart, des agents, des services sous dôme et des habitants qui sont les requêtes. Carpes volantes, sous-marins, bacs et oiseaux relient les bâtiments et les îles. On ajoute ou retire des extensions, on lâche des suspects, on ouvre chaque bâtiment. City builder, WebGL.">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #2e3031;
+            --saf: #f8af02;
+            --pap: #fffaf0;
+            --red: #2e3031
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            overflow: hidden;
+            background: #f8b62b;
+            color: var(--ink);
+            overscroll-behavior: none;
+            font: 500 17px/1.45 Zen, system-ui, sans-serif
+        }
+
+        #c {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            opacity: 0;
+            transition: opacity .8s;
+            touch-action: none
+        }
+
+        h1 {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%)
+        }
+
+        h2,
+        h3,
+        p {
+            margin: 0
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        button,
+        .a {
+            font: 700 16px/1.2 Zen, system-ui, sans-serif;
+            color: var(--ink);
+            background: var(--pap);
+            border: 3px solid var(--ink);
+            min-height: 46px;
+            padding: 8px 18px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center
+        }
+
+        button:hover,
+        .a:hover {
+            background: var(--saf)
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--red);
+            outline-offset: 2px
+        }
+
+        .corner {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 2
+        }
+
+        #cap {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            z-index: 2;
+            width: min(460px, calc(100vw - 40px));
+            background: var(--pap);
+            border: 4px solid var(--ink);
+            padding: 16px 20px 18px;
+            transform: translateY(calc(100% + 120px));
+            transition: transform .45s cubic-bezier(.2, .9, .3, 1)
+        }
+
+        #cap.on {
+            transform: none
+        }
+
+        #cap h2,
+        #panel h2 {
+            font: 400 28px/1.1 Dela, "Arial Black", sans-serif
+        }
+
+        #capr {
+            font-weight: 700;
+            color: var(--red);
+            margin: 2px 0 8px
+        }
+
+        #panel {
+            position: fixed;
+            z-index: 3;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            padding: 24px;
+            display: flex;
+            pointer-events: none;
+            transform: translateX(104%);
+            transition: transform .55s cubic-bezier(.2, .9, .25, 1)
+        }
+
+        #panel.on {
+            transform: none
+        }
+
+        .card {
+            pointer-events: auto;
+            margin: auto 0;
+            width: 100%;
+            max-width: 720px;
+            max-height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: var(--pap);
+            border: 4px solid var(--ink)
+        }
+
+        .top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: var(--saf);
+            border-bottom: 4px solid var(--ink);
+            padding: 18px 20px
+        }
+
+        .top div {
+            flex: 1
+        }
+
+        .top h2 {
+            font-size: clamp(26px, 3vw, 42px) !important
+        }
+
+        .top p {
+            font-weight: 700;
+            margin-top: 4px
+        }
+
+        #pb {
+            overflow: auto;
+            padding: 18px 20px 8px
+        }
+
+        #pd {
+            font-size: 18px;
+            margin-bottom: 14px;
+            max-width: 60ch
+        }
+
+        #pl {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding-bottom: 10px
+        }
+
+        #pl button {
+            display: block;
+            text-align: left;
+            padding: 12px 14px;
+            border-width: 3px;
+            background: #fff
+        }
+
+        #pl button:hover,
+        #pl button:focus-visible {
+            background: var(--saf)
+        }
+
+        #pl b {
+            display: block;
+            font-size: 18px
+        }
+
+        #pl span {
+            display: block;
+            font-weight: 500;
+            line-height: 1.35;
+            margin-top: 2px
+        }
+
+        #jl {
+            font-weight: 700;
+            background: var(--red);
+            color: #fff;
+            padding: 10px 14px;
+            margin-bottom: 12px
+        }
+
+        #jail {
+            font: 400 22px Dela, "Arial Black", sans-serif
+        }
+
+        .foot {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 14px 20px;
+            border-top: 4px solid var(--ink)
+        }
+
+        .foot .a {
+            background: var(--ink);
+            color: var(--pap);
+            margin-left: auto
+        }
+
+        .foot .a:hover {
+            background: #000
+        }
+
+        .hint {
+            font-weight: 700;
+            margin-bottom: 8px
+        }
+
+        #det h3 {
+            font: 400 clamp(24px, 2.4vw, 34px)/1.1 Dela, "Arial Black", sans-serif;
+            margin: 16px 0 8px
+        }
+
+        #det p {
+            font-size: 18px;
+            max-width: 58ch
+        }
+
+        #det h4 {
+            margin: 18px 0 8px;
+            font-size: 18px
+        }
+
+        #dx {
+            list-style: none;
+            margin: 0 0 16px;
+            padding: 14px 16px;
+            background: #17202b;
+            color: #f7f3ea;
+            display: grid;
+            gap: 9px;
+            font-weight: 700
+        }
+
+        #dx li {
+            display: flex;
+            gap: 12px;
+            align-items: baseline
+        }
+
+        #dx li::before {
+            content: "";
+            flex: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #a9dcea;
+            transform: translateY(1px)
+        }
+
+        #dx .ok::before {
+            background: #7fd6b5
+        }
+
+        #dx .no::before {
+            background: #ff8a70
+        }
+
+        #do {
+            margin-bottom: 16px
+        }
+
+        #dn {
+            background: var(--saf)
+        }
+
+        #news {
+            position: fixed;
+            z-index: 4;
+            left: 50%;
+            top: 16px;
+            transform: translate(-50%, -160%);
+            max-width: min(480px, calc(100vw - 32px));
+            background: var(--ink);
+            color: var(--pap);
+            font-weight: 700;
+            padding: 11px 18px;
+            transition: transform .35s
+        }
+
+        #news.on {
+            transform: translate(-50%, 0)
+        }
+
+        #news.r,
+        #news.s {
+            background: var(--saf);
+            color: var(--ink);
+            outline: 4px solid var(--ink)
+        }
+
+        body:not(.play) #news {
+            visibility: hidden
+        }
+
+        #load {
+            position: fixed;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            font: 400 24px Dela, "Arial Black", sans-serif;
+            transition: opacity .5s;
+            pointer-events: none
+        }
+
+        .ok #load {
+            opacity: 0
+        }
+
+        @media(max-aspect-ratio:1/1) {
+            #panel {
+                width: 100%;
+                top: 46%;
+                padding: 0;
+                transform: translateY(104%)
+            }
+
+            .card {
+                margin: 0;
+                max-width: none;
+                height: 100%;
+                border-width: 4px 0 0
+            }
+
+            .top {
+                padding: 12px 16px
+            }
+
+            #pb {
+                padding: 12px 16px 4px
+            }
+
+            #pd {
+                font-size: 16px
+            }
+
+            .foot {
+                padding: 10px 16px
+            }
+
+            .foot button,
+            .foot .a {
+                padding: 8px 12px
+            }
+
+            #cap {
+                left: 12px;
+                bottom: 76px;
+                width: calc(100vw - 24px)
+            }
+
+            .corner {
+                right: 12px;
+                bottom: 14px
+            }
+        }
+
+        @media(max-width:520px) {
+            #pl {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-height:620px) and (min-aspect-ratio:1/1) {
+            #panel {
+                padding: 10px
+            }
+
+            #pd {
+                font-size: 16px
+            }
+
+            .top {
+                padding: 10px 16px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Otoroshi et son écosystème</h1>
+    <div id="load">On déballe les briques…</div><canvas id="c" aria-label="Ville miniature en 3D"></canvas>
+    <section id="cap" aria-live="polite">
+        <h2 id="capn"></h2>
+        <p id="capr"></p>
+        <p id="capt"></p>
+    </section>
+    <div class="corner"><button id="skip" type="button" hidden>Passer la construction</button></div>
+    <p id="news" aria-live="polite"></p>
+    <aside id="panel" inert aria-label="Fiche du bâtiment">
+        <div class="card">
+            <div class="top">
+                <div>
+                    <h2 id="pn"></h2>
+                    <p id="pr"></p>
+                </div><button id="px" type="button">Fermer</button>
+            </div>
+            <div id="pb">
+                <div id="lst">
+                    <p id="pd"></p>
+                    <p id="jl" hidden>Suspects arrêtés pendant votre visite : <span id="jail">0</span></p>
+                    <p class="hint">Cliquez une pièce pour y entrer.</p>
+                    <div id="pl"></div>
+                </div>
+                <div id="det" hidden><button id="db" type="button">Toutes les pièces</button>
+                    <h3 id="dt"></h3>
+                    <p id="dd"></p>
+                    <h4>Un exemple</h4>
+                    <ul id="dx"></ul>
+                    <p id="do"></p><button id="dn" type="button"></button>
+                </div>
+            </div>
+            <div class="foot"><button id="pa" type="button">Précédent</button><button id="pz"
+                    type="button">Suivant</button><a class="a" id="pg" target="_blank" rel="noopener"
+                    href="https://github.com/MAIF/otoroshi"></a></div>
+        </div>
+    </aside>
+    <script src="app.js"></script>
+    <div id="disc"
+        style="position:fixed;right:10px;bottom:4px;z-index:3;font:500 11px/1.3 Zen,system-ui,sans-serif;color:#2e3031;opacity:.8;pointer-events:none;text-align:right;max-width:60vw">
+    </div>
+</body>
+
+</html>

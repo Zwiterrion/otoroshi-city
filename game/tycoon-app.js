@@ -1,9 +1,9 @@
 /* Colle entre sim.js (simulation pure) et le moteur de la ville (app.js).
    Visite libre : rien ne change, la simulation n'est pas cadencée.
-   Partie (Tutoriel, Black Friday) : la simulation décide, le moteur joue les images.
+   Partie (Black Friday) : la simulation décide, le moteur joue les images.
    Tout ce que le moteur sait faire est passé par l'objet H (voir les crochets dans app.js) ; aucune coordonnée ici.
    H : {say(a,b,st), spawn(threatId,{follow})->{eta}|null, surge(), kindOf(controlId)->ids, extOn(k), extSet(k,v),
-        engine(on:boolean), ready()->boolean, hire(), fire(), nodes(), maxNodes} */
+        engine(on:boolean), leaveLesson(), ready()->boolean, hire(), fire(), nodes(), maxNodes} */
 import sim from './sim.js';
 import CONTENT from './content.gen.js';
 
@@ -18,7 +18,7 @@ const css = `#ty-end{position:fixed;inset:0;z-index:6;display:none;align-items:c
 export function createTycoon(H) {
   sim.load(CONTENT)
   const C = CONTENT
-  let active = false, scenario = null, lastSurge = -99, lastToboggan = -99, followed = new Set(), prevOn = null, endData = null
+  let active = false, scenario = null, lastSurge = -99, lastToboggan = -99, prevOn = null, endData = null
   const done = (() => { try { return new Set(JSON.parse(localStorage.getItem(DONE) || '[]')) } catch { return new Set() } })()
   const mark = id => { done.add(id); try { localStorage.setItem(DONE, JSON.stringify([...done])) } catch {} }
   const S = () => sim.state
@@ -38,9 +38,10 @@ export function createTycoon(H) {
 
   function start(id) {
     if (!H.ready()) { H.say('Patience', 'Terminez ou passez l’introduction avant de lancer une partie.', 'k'); return false }
+    H.leaveLesson()
     hideEnd()
     if (!active) prevOn = { waf: H.extOn('waf') }
-    sim.start(id); scenario = id; active = id !== 'visite-libre'; followed = new Set(); lastSurge = lastToboggan = -99
+    sim.start(id); scenario = id; active = id !== 'visite-libre'; lastSurge = lastToboggan = -99
     H.engine(active)
     H.extSet('waf', !!S().installed.waf)
     if (active) H.say(fr(C.scenarios[id].name), fr(C.scenarios[id].brief), 'g')
@@ -58,8 +59,7 @@ export function createTycoon(H) {
   sim.on('spawn', e => {
     if (!active) return
     if (e.kind === 'threat') {
-      const r = H.spawn(e.threat, { follow: scenario === 'tutoriel' && !followed.has(e.threat) })
-      followed.add(e.threat)
+      const r = H.spawn(e.threat, { follow: false })
       if (r) sim.setEta(e.id, r.eta)
     } else if (e.pic && S().t - lastSurge > 20) { lastSurge = S().t; H.surge() }
   })
@@ -127,10 +127,9 @@ export function createTycoon(H) {
   const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0')
   function provider() {
     const out = [], run = active && S().status === 'running'
-    out.push({ id: 'visite-libre', nom: fr(C.scenarios['visite-libre'].name), texte: fr(C.scenarios['visite-libre'].brief), actif: !active, etat: active ? '' : 'En cours : c’est le mode par défaut.', bouton: 'Revenir à la Visite libre', action: active ? () => stop() : null })
-    for (const id of ['tutoriel', 'black-friday']) {
+    for (const id of ['black-friday']) {
       const sc = C.scenarios[id], mine = active && scenario === id, lk = locked(id)
-      const it = { id, nom: fr(sc.name), texte: fr(sc.brief), actif: mine }
+      const it = { id, nom: 'Défi : ' + fr(sc.name), texte: fr(sc.brief), actif: mine }
       if (!mine) { it.etat = lk ? 'Terminez d’abord : ' + sc.needs.map(n => fr(C.scenarios[n].name)).join(', ') + '.' : done.has(id) ? 'Réussi.' : ''; if (!lk) { it.bouton = done.has(id) ? 'Rejouer' : 'Démarrer'; it.action = () => start(id) } }
       else {
         const s = S()
